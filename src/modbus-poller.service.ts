@@ -365,9 +365,9 @@ export class ModbusPollerService implements OnModuleInit, OnModuleDestroy {
     await this.database.query(
       `
         INSERT INTO ${station.tableName} (
-          pressure,
           waterlevel,
           flowmeter,
+          pressure,
           humidity,
           turbidity,
           chlorine,
@@ -381,9 +381,9 @@ export class ModbusPollerService implements OnModuleInit, OnModuleDestroy {
       device: station.name,
       kind: station.kind,
       tableName: station.tableName,
-      pressure: payload[0] ?? null,
-      waterlevel: payload[1] ?? null,
-      flowmeter: payload[2] ?? null,
+      waterlevel: payload[0] ?? null,
+      flowmeter: payload[1] ?? null,
+      pressure: payload[2] ?? null,
       humidity: payload[3] ?? null,
       turbidity: payload[4] ?? null,
       chlorine: payload[5] ?? null,
